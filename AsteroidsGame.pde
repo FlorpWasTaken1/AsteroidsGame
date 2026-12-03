@@ -1,7 +1,8 @@
 //your variable declarations here
 Spaceship ship = new Spaceship();
 Star[] stars = new Star[500];
-ArrayList <Asteroid> rock = new ArrayList <Asteroid> ();
+ArrayList<Bullet> shot = new ArrayList<Bullet>();
+ArrayList<Asteroid> rock = new ArrayList<Asteroid>();
 public void setup() 
 {
   size(800,800);
@@ -11,7 +12,8 @@ public void setup()
   for(int i = 0; i< 20; i++){
   rock.add(new Asteroid());
   }
-//
+  
+
 }
 public void draw() 
 {
@@ -23,17 +25,28 @@ public void draw()
   ship.move();
   ship.show();
   for(int i = 0; i < rock.size(); i++){
-    rock.get(i).move();
+    rock.get(i).move(); 
     rock.get(i).show();
-    float d = dist(ship.getMyCenterX(), 
-    ship.getMyCenterY(),
-    rock.get(i).getMyCenterX(), 
-    rock.get(i).getMyCenterY());
-    if(d <= 20){
-      rock.remove(i);
-    }
   }
-    
+    if(shot.size() > 0){
+      for(int i = 1; i < shot.size(); i++){
+        shot.get(i).show();
+        shot.get(i).move();
+        for(int x = 0; x < rock.size(); x++){
+          float d = dist(shot.get(i).getMyCenterX(), 
+          shot.get(i).getMyCenterY(),
+          rock.get(x).getMyCenterX(), 
+          rock.get(x).getMyCenterY());
+          
+    if(d <= 20){
+      shot.remove(i);
+      i--;
+      rock.remove(x);
+
+    }
+        }
+      }
+    }
 }
 public void keyPressed()
 {
@@ -47,4 +60,8 @@ public void keyPressed()
     ship.turn(30);}
   if(key == 's'){
     ship.slowSpeed(2);}
+  if(key == ' '){
+    shot.add(new Bullet(ship));
+    System.out.println(shot.size());
+  }
 }
