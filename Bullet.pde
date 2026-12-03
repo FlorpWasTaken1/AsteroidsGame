@@ -23,9 +23,9 @@ class Bullet extends Floater{
   public float getMyCenterY(){return (float)myCenterY;}
   public void setMyCenterX(double n){myCenterX = n;}
   public void setMyCenterY(double n){myCenterY = n;}
-  public float getMyXspeed(){return(float)myXspeed;}
-  public float getMyYspeed(){return(float)myYspeed;}
-  public float getMyPointDirection(){return(float)myPointDirection;}
+  public float getMyXspeed(){return (float)myXspeed;}
+  public float getMyYspeed(){return (float)myYspeed;}
+  public float getMyPointDirection(){return (float)myPointDirection;}
   
   
 }
